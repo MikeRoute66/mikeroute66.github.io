@@ -27,6 +27,7 @@ li:nth-child(5){--accent:#eeaebd}
 li:nth-child(6){--accent:#cbdc92}
 li:nth-child(7){--accent:#efb598}
 li:nth-child(8){--accent:#a9c4f0}
+li:nth-child(9){--accent:#f0b8af}
 a{display:grid;min-height:13rem;grid-template-rows:1fr auto;gap:1rem;padding:1rem;text-decoration:none;color:var(--paper);border:2px solid var(--line);background:#1a1e23;box-shadow:4px 4px #08090b}
 a:hover,a:focus-visible{border-color:var(--accent);background:#23292e}
 a:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
@@ -60,6 +61,7 @@ a canvas{height:3.5rem}
     <li><a href="https://mikeroute66.github.io/Conway-Combat/"><canvas id="conway" width="104" height="48" aria-hidden="true"></canvas><span class="label">Conway Combat <span class="arrow" aria-hidden="true">↗</span></span></a></li>
     <li><a href="https://mikeroute66.github.io/Baby-Merchant/"><canvas id="merchant" width="104" height="48" aria-hidden="true"></canvas><span class="label">Baby Merchant <span class="arrow" aria-hidden="true">↗</span></span></a></li>
     <li><a href="https://mikeroute66.github.io/Chess/"><canvas id="chess" width="104" height="48" aria-hidden="true"></canvas><span class="label">Chess <span class="arrow" aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://mikeroute66.github.io/PDF-Reader/"><canvas id="pdf" width="104" height="48" aria-hidden="true"></canvas><span class="label">PDF Reader <span class="arrow" aria-hidden="true">↗</span></span></a></li>
   </ul>
 </section>
 </main>
@@ -179,6 +181,12 @@ draw('chess', '#a9c4f0', (pixel, line) => {
   line(68,7,68,40,.55);
   line(68,40,35,40,.55);
   line(35,40,35,7,.55);
+});
+draw('pdf', '#f0b8af', (pixel, line) => {
+  const outline = [[40,8,55,8],[55,8,64,17],[64,17,64,39],[64,39,40,39],
+    [40,39,40,8],[55,8,55,17],[55,17,64,17]];
+  outline.forEach(edge => line(...edge));
+  [23,28,33].forEach(y => line(45,y,59,y,.75));
 });
 </script>
 </body>

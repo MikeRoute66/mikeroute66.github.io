@@ -13,6 +13,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 5%,#1d
 main{width:min(100% - 2.5rem,62rem);margin:auto;padding:clamp(2rem,8vh,6rem) 0 3rem}
 header{position:relative;display:grid;align-items:center;grid-template-columns:1fr 40%;min-height:16rem;padding:clamp(1.4rem,5vw,3.6rem);border:2px solid var(--line);box-shadow:6px 6px #08090b;background:repeating-linear-gradient(0deg,transparent 0 3px,#0002 3px 4px),#171e21;overflow:hidden}
 h1{position:relative;z-index:1;margin:0;color:var(--mint);font:400 clamp(1.55rem,6.4vw,4.15rem)/1.45 "Press Start 2P",monospace;letter-spacing:-.055em;text-shadow:4px 4px #294b3d}
+.total-visits{margin:.65rem 0 0;color:var(--mint);font-size:.8rem}
 canvas{width:100%;image-rendering:pixelated}
 header canvas{min-width:8rem;justify-self:end;max-width:19rem}
 section{margin-top:2.65rem}
@@ -33,6 +34,7 @@ a:hover,a:focus-visible{border-color:var(--accent);background:#23292e}
 a:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
 a canvas{height:6rem;width:100%;object-fit:contain;background:#13171b;border:1px solid #30363c}
 .label{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;font-size:clamp(.85rem,1.75vw,1.1rem);font-weight:600}
+.visit-count{display:inline-block;margin-left:auto;color:var(--accent);font-size:.75rem;font-weight:500;white-space:nowrap}
 .arrow{color:var(--accent)}
 @media(max-width:640px){
 header{min-height:11rem;grid-template-columns:1fr 33%}
@@ -47,7 +49,10 @@ a canvas{height:3.5rem}
 <body>
 <main>
 <header>
-  <h1>MiNDweb</h1>
+  <div>
+    <h1>MiNDweb</h1>
+    <p class="total-visits">Project visits <span id="visit-total">—</span></p>
+  </div>
   <canvas id="hero" width="144" height="100" aria-hidden="true"></canvas>
 </header>
 <section aria-labelledby="projects">
@@ -188,6 +193,37 @@ draw('pdf', '#f0b8af', (pixel, line) => {
   outline.forEach(edge => line(...edge));
   [23,28,33].forEach(y => line(45,y,59,y,.75));
 });
+</script>
+<script type="module">
+const formatter = new Intl.NumberFormat();
+const total = document.querySelector('#visit-total');
+const cards = [...document.querySelectorAll('#projects + ul a')];
+
+async function loadVisits(card) {
+  const badge = document.createElement('span');
+  badge.className = 'visit-count';
+  badge.textContent = '—';
+  badge.setAttribute('aria-label', 'Visit count unavailable');
+  const arrow = card.querySelector('.arrow');
+  arrow.before(badge);
+
+  const path = encodeURIComponent(new URL(card.href).pathname);
+  const response = await fetch(`https://mikeroute66.goatcounter.com/counter/${path}.json`);
+  if (!response.ok && response.status !== 404) throw new Error('Visit count unavailable');
+  const value = response.status === 404 ? '0' : (await response.json()).count;
+  const count = Number(String(value).replaceAll(',', ''));
+  if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid visit count');
+  badge.textContent = formatter.format(count);
+  badge.setAttribute('aria-label', `${badge.textContent} visits`);
+  return count;
+}
+
+const counts = await Promise.allSettled(cards.map(loadVisits));
+if (counts.length && counts.every(result => result.status === 'fulfilled')) {
+  total.textContent = formatter.format(counts.reduce((sum, result) => sum + result.value, 0));
+} else {
+  total.setAttribute('aria-label', 'Total visit count unavailable');
+}
 </script>
 </body>
 </html>

@@ -21,14 +21,14 @@ h2{display:flex;align-items:center;gap:1.2rem;margin:0 0 1.1rem;color:#b1beb7;fo
 h2::after{content:"";height:1px;background:var(--line);flex:1}
 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;margin:0;padding:0}
 li{--accent:#a8e1bd}
-li:nth-child(2){--accent:#edca8f}
-li:nth-child(3){--accent:#c7b8ee}
-li:nth-child(4){--accent:#91cfe9}
-li:nth-child(5){--accent:#eeaebd}
-li:nth-child(6){--accent:#cbdc92}
-li:nth-child(7){--accent:#efb598}
-li:nth-child(8){--accent:#a9c4f0}
-li:nth-child(9){--accent:#f0b8af}
+li:has(#euclid){--accent:#edca8f}
+li:has(#collatz){--accent:#c7b8ee}
+li:has(#evolution){--accent:#91cfe9}
+li:has(#lambda){--accent:#eeaebd}
+li:has(#conway){--accent:#cbdc92}
+li:has(#merchant){--accent:#efb598}
+li:has(#chess){--accent:#a9c4f0}
+li:has(#pdf){--accent:#f0b8af}
 a{display:grid;min-height:13rem;grid-template-rows:1fr auto;gap:1rem;padding:1rem;text-decoration:none;color:var(--paper);border:2px solid var(--line);background:#1a1e23;box-shadow:4px 4px #08090b}
 a:hover,a:focus-visible{border-color:var(--accent);background:#23292e}
 a:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
@@ -197,7 +197,8 @@ draw('pdf', '#f0b8af', (pixel, line) => {
 <script type="module">
 const formatter = new Intl.NumberFormat();
 const total = document.querySelector('#visit-total');
-const cards = [...document.querySelectorAll('#projects + ul a')];
+const projectList = document.querySelector('#projects + ul');
+const cards = [...projectList.querySelectorAll('a')];
 
 function showVisits(card, count) {
   const badge = document.createElement('span');
@@ -217,7 +218,13 @@ try {
 } catch {
   // Keep the unavailable state if the snapshot cannot be loaded.
 }
-const counts = cards.map(card => showVisits(card, snapshot[new URL(card.href).pathname]));
+const projects = cards.map(card => ({
+  item: card.closest('li'),
+  count: showVisits(card, snapshot[new URL(card.href).pathname]),
+}));
+projects.sort((first, second) => (second.count ?? -1) - (first.count ?? -1));
+projectList.append(...projects.map(project => project.item));
+const counts = projects.map(project => project.count);
 if (counts.length && counts.every(count => count !== null)) {
   total.textContent = formatter.format(counts.reduce((sum, count) => sum + count, 0));
 } else {

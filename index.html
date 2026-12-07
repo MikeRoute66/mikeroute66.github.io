@@ -31,6 +31,7 @@ li:has(#chess){--accent:#a9c4f0}
 li:has(#pdf){--accent:#f0b8af}
 li:has(#osint){--accent:#9edbd6}
 li:has(#night-drive){--accent:#e89caa}
+li:has(#rockport){--accent:#ffd18f}
 a{display:grid;min-height:13rem;grid-template-rows:1fr auto;gap:1rem;padding:1rem;text-decoration:none;color:var(--paper);border:2px solid var(--line);background:#1a1e23;box-shadow:4px 4px #08090b}
 a:hover,a:focus-visible{border-color:var(--accent);background:#23292e}
 a:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
@@ -71,6 +72,7 @@ a canvas{height:3.5rem}
     <li><a href="https://mikeroute66.github.io/PDF-Reader/"><canvas id="pdf" width="104" height="48" aria-hidden="true"></canvas><span class="label">PDF Reader <span class="arrow" aria-hidden="true">↗</span></span></a></li>
     <li><a href="https://mikeroute66.github.io/osINT/"><canvas id="osint" width="104" height="48" aria-hidden="true"></canvas><span class="label">osINT <span class="arrow" aria-hidden="true">↗</span></span></a></li>
     <li><a href="https://mikeroute66.github.io/Night-Drive/"><canvas id="night-drive" width="104" height="48" aria-hidden="true"></canvas><span class="label">Night Drive <span class="arrow" aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://mikeroute66.github.io/Rockport/"><canvas id="rockport" width="104" height="48" aria-hidden="true"></canvas><span class="label">Rockport <span class="arrow" aria-hidden="true">↗</span></span></a></li>
   </ul>
 </section>
 </main>
@@ -223,6 +225,16 @@ draw('night-drive', '#e89caa', (pixel, line) => {
     line(x,top,x+5,y,.38);
     line(x-5,y,x+5,y,.38);
   });
+});
+draw('rockport', '#ffd18f', (pixel, line) => {
+  const body = [[29,31,29,25],[29,25,40,23],[40,23,47,16],[47,16,63,16],
+    [63,16,70,23],[70,23,77,25],[77,25,77,31],[29,31,77,31],[41,23,70,23]];
+  body.forEach(edge => line(...edge));
+  pixel(36,29,6);
+  pixel(65,29,6);
+  line(17,25,24,25,.45);
+  line(12,30,23,30,.65);
+  line(23,39,85,39,.3);
 });
 </script>
 <script type="module">

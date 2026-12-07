@@ -227,21 +227,18 @@ draw('night-drive', '#e89caa', (pixel, line) => {
   });
 });
 draw('rockport', '#ffd18f', (pixel, line) => {
-  const square = 5;
-  const flagX = 38;
-  const flagY = 8;
-  for (let row = 0; row < 4; row++) {
-    for (let column = 0; column < 6; column++) {
-      const shade = (row + column) % 2 === 0 ? 1 : .12;
-      pixel(flagX + column * square, flagY + row * square, square, shade);
+  for (const direction of [-1, 1]) {
+    const at = offset => 52 + direction * offset;
+    line(at(12),7,at(-12),40);
+    for (let row = 0; row < 16; row++) {
+      const edge = 12 - Math.round(row * .7);
+      for (let column = 0; column < 24; column++) {
+        const checker = (Math.floor(row / 4) + Math.floor(column / 4)) % 2;
+        pixel(at(edge + column),8 + row,1,checker ? .15 : 1);
+      }
+      pixel(at(edge + 24),8 + row,1,.65);
     }
   }
-  line(37,7,68,7,.65);
-  line(68,7,68,28,.65);
-  line(37,28,68,28,.65);
-  line(36,6,36,41);
-  line(37,6,37,41,.75);
-  line(32,41,41,41,.45);
 });
 </script>
 <script type="module">
